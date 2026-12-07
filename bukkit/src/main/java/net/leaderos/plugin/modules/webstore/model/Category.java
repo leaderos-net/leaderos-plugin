@@ -1,5 +1,6 @@
 package net.leaderos.plugin.modules.webstore.model;
 
+import net.leaderos.shared.helpers.JsonUtil;
 import com.cryptomorin.xseries.XMaterial;
 import lombok.Getter;
 import lombok.Setter;
@@ -87,8 +88,8 @@ public class Category {
             this.status = false;
             return;
         }
-        this.categoryId = category.getString("id");
-        this.parentId = category.getString("parentID");
+        this.categoryId = JsonUtil.getId(category, "id");
+        this.parentId = JsonUtil.getId(category, "parentID");
         // if title is empty removes it.
         try {
             this.categoryName = category.getString("minecraftTitle");

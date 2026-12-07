@@ -1,5 +1,6 @@
 package net.leaderos.plugin.modules.webstore.model;
 
+import net.leaderos.shared.helpers.JsonUtil;
 import com.cryptomorin.xseries.XMaterial;
 import lombok.Getter;
 import lombok.Setter;
@@ -106,7 +107,7 @@ public class Product {
             this.status = false;
             return;
         }
-        this.productId = product.getString("id");
+        this.productId = JsonUtil.getId(product, "id");
 
         // if title is empty removes it.
         this.productName = Bukkit.getInstance().getLangFile().getGui().getWebStoreGui().getDefaultProduct().getTitle().replace("%name%", product.getString("name"));

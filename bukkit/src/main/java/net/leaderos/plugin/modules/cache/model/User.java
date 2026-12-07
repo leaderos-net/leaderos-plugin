@@ -1,5 +1,6 @@
 package net.leaderos.plugin.modules.cache.model;
 
+import net.leaderos.shared.helpers.JsonUtil;
 import lombok.Getter;
 import lombok.Setter;
 import lombok.SneakyThrows;
@@ -81,8 +82,7 @@ public class User {
      */
     @SneakyThrows
     public User(@NotNull JSONObject user) {
-        Object id = user.get("id");
-        this.id = id instanceof Number ? id.toString() : user.getString("id");
+        this.id = JsonUtil.getId(user, "id");
         this.credit = Double.parseDouble(user.getString("credit"));
         this.username = user.getString("realname");
         this.email = user.getString("email");

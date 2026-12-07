@@ -1,5 +1,6 @@
 package net.leaderos.shared.modules.connect.socket;
 
+import net.leaderos.shared.helpers.JsonUtil;
 import com.pusher.client.Pusher;
 import com.pusher.client.PusherOptions;
 import com.pusher.client.channel.*;
@@ -130,7 +131,7 @@ public abstract class SocketClient {
                     Map<String, String> formData = new HashMap<>();
                     formData.put("token", serverToken);
                     for (int i = 0; i < logIDs.length(); i++) {
-                        formData.put("commands[" + i + "]", (String) logIDs.get(i));
+                        formData.put("commands[" + i + "]", JsonUtil.getId(logIDs, i));
                     }
                     PostRequest postRequest = new PostRequest("command-logs/validate", formData);
                     JSONObject response = postRequest.getResponse().getResponseMessage();

@@ -1,5 +1,6 @@
 package net.leaderos.plugin.modules.connect.timer;
 
+import net.leaderos.shared.helpers.JsonUtil;
 import com.tcoded.folialib.wrapper.task.WrappedTask;
 import net.leaderos.plugin.Bukkit;
 import net.leaderos.shared.model.request.GetRequest;
@@ -58,7 +59,7 @@ public class HttpTimer {
                         if (
                                 queueObject.getString("status").equals("error") || queueObject.getString("status").equals("sending")
                         ) {
-                            logIDs.add(queueObject.getString("id"));
+                            logIDs.add(JsonUtil.getId(queueObject, "id"));
                         }
                     } catch (Exception e) {
                         e.printStackTrace();
